@@ -1,37 +1,41 @@
-const axios = require("axios");
-require("dotenv").config();
-const WHATSAPP_TOKEN = process.env.WHATSAPP_TOKEN;
-const WHATSAPP_API_URL = "https://graph.facebook.com/v18.0/" + process.env.WHATSAPP_PHONE_ID + "/messages";
+import axios from "axios";
+import dotenv from 'dotenv';
+dotenv.config();
 
-exports.sendTextMessage = async (to, text) => {
-  return axios.post(WHATSAPP_API_URL, {
-    messaging_product: "whatsapp",
-    to,
-    type: "text",
-    text: { body: text }
-  }, {
+export const sendTextMessage = async (phoneNumber, text) => {
+  const url = "https://graph.facebook.com/v19.0/" + process.env.WHATSAPP_PHONE_ID + "/messages";
+  console.log(phoneNumber)
+  //const url = 'https://graph.facebook.com/v19.0/YOUR_PHONE_NUMBER_ID/messages';
+  await fetch(url, {
+    method: 'POST',
     headers: {
-      Authorization: `Bearer ${WHATSAPP_TOKEN}`,
-      "Content-Type": "application/json"
-    }
+      'Authorization': `Bearer ${process.env.WHATSAPP_TOKEN}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      messaging_product: 'whatsapp',
+      to: phoneNumber,
+      text: { body: text }
+    })
   });
 };
 
-exports.sendAudioMessage = async (to, audioUrl) => {
-  return axios.post(WHATSAPP_API_URL, {
+export const sendAudioMessage = async (to, audioUrl) => {
+  const url = "https://graph.facebook.com/v19.0/" + process.env.WHATSAPP_PHONE_ID + "/messages";
+  return axios.post(url, {
     messaging_product: "whatsapp",
     to,
     type: "audio",
     audio: { link: audioUrl }
   }, {
     headers: {
-      Authorization: `Bearer ${WHATSAPP_TOKEN}`,
-      "Content-Type": "application/json"
+      'Authorization': `Bearer ${process.env.WHATSAPP_TOKEN}`,
+      'Content-Type': 'application/json'
     }
   });
 };
 
-exports.sendMenu = async (to) => {
+export const sendMenu = async (to) => {
   return axios.post(WHATSAPP_API_URL, {
     messaging_product: "whatsapp",
     to,

@@ -1,4 +1,4 @@
-exports.getLangText = (key, lang) => {
+export const getLangText = (key, lang) => {
   const dict = {
     daily_rashifal: {
       en: "🪔 Your Daily Horoscope",

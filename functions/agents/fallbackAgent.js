@@ -1,7 +1,7 @@
-const { getAstroResponse } = require("../services/gptService");
-const { sendTextMessage } = require("../utils/whatsapp");
+import { getAstroResponse } from "../services/gptService.js";
+import { sendTextMessage } from "../utils/whatsapp.js";
 
-exports.handleFallback = async (from, userText) => {
+export const handleFallback = async (from, userText) => {
   const reply = await getAstroResponse(userText);
   await sendTextMessage(from, reply);
 };

@@ -1,10 +1,10 @@
-const admin = require('firebase-admin');
+import admin from 'firebase-admin';
 
 if (!admin.apps.length) {
   admin.initializeApp({
     credential: admin.credential.applicationDefault(),
-    storageBucket: "vyapariai.firebasestorage.app" 
+    storageBucket: 'vyapariai.firebasestorage.app',
   });
 }
 
-module.exports = admin;
+export default admin;

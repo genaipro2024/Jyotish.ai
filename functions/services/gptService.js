@@ -1,16 +1,44 @@
-// services/gptService.js
-const axios = require('axios');
-require("dotenv").config();
-async function getAstroResponse(zodiac, lang = 'en') {
-  const prompt = `Give today's astrological prediction in ${lang === 'hi' ? 'Hindi' : lang === 'bn' ? 'Bengali' : 'English'} for ${zodiac} in max 3 lines.`;
-  const response = await axios.post('https://api.openai.com/v1/chat/completions', {
-    model: 'gpt-4',
-    messages: [{ role: "user", content: prompt }],
-    temperature: 0.7
+import OpenAI from 'openai';
+
+import dotenv from 'dotenv';
+dotenv.config();
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+export const askGPT = async (prompt, lang) => {
+  const messages = [{
+    role: "system",
+    content: `You are a multilingual astrologer. Only reply in ${lang}. Respond with:
+Sign: ♋️
+Prediction:
+Lucky Color:
+Lucky Number:
+Tip of the day:`
   }, {
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }
+    role: "user",
+    content: prompt
+  }];
+
+  const res = await openai.chat.completions.create({
+    model: "gpt-4o",
+    messages
   });
 
-  return response.data.choices[0].message.content.trim();
-}
-module.exports = { getAstroResponse };
+  return res.choices[0].message.content.trim();
+};
+
+export const askNeumerologist = async (prompt, lang) => { 
+ 
+  const messages= [
+  { role: "system", content: "You are a professional Vedic numerologist. Always respond based on static numerology principles. Do not mention your training data or AI limitations." },
+  { role: "user", content: prompt }
+]
+
+  const res = await openai.chat.completions.create({
+    model: "gpt-4o",
+    messages
+  });
+
+  return res.choices[0].message.content.trim();
+};
+
+

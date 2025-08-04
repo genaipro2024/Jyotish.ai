@@ -1,9 +1,10 @@
 
 // services/paymentService.js
-require("dotenv").config();
+import dotenv from 'dotenv';
+dotenv.config();
 
-function getPaymentLink(amount, orderId) {
+export const  getPaymentLink=(amount, orderId) =>{
   return `upi://pay?pa==${upi}pn=Jyotish.ai&am=${amount}&cu=INR&tn=Jyotish Report ${orderId}`;
 }
-module.exports = { getPaymentLink };
+ 
   

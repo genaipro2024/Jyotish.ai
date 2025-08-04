@@ -1,8 +1,8 @@
 // services/pdfService.js
-const puppeteer = require('puppeteer');
-const fs = require('fs');
+import  puppeteer from 'puppeteer';
+import fs from 'fs';
 
-async function generatePDF(htmlContent) {
+export const generatePDF= async(htmlContent)=> {
   const browser = await puppeteer.launch();
   const page = await browser.newPage();
   await page.setContent(htmlContent);
@@ -12,4 +12,4 @@ async function generatePDF(htmlContent) {
   return pdfPath;
 }
 
-module.exports = { generatePDF };
+ 

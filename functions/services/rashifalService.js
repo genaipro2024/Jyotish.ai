@@ -1,5 +1,7 @@
-const { OpenAI } = require("openai/index.mjs");
-require("dotenv").config();
+import OpenAI from 'openai';
+import dotenv from "dotenv";
+import { askGPT } from '../utils/gpt_client.js';
+dotenv.config();
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 function getZodiac(day, month) {
@@ -12,37 +14,16 @@ function getZodiac(day, month) {
   return (day < zodiacDates[month][0]) ? zodiacDates[month - 1][1] : zodiacDates[month][1];
 }
 
-exports.getRashifalText = async (dobStr, lang = "en") => {
-  try {
+export const getRashifalText = async (dobStr, lang = "en") => {
+   
     const date = new Date(dobStr + " 2000");
     const zodiac = getZodiac(date.getDate(), date.getMonth() + 1);
 
-    const messages = [{
-      role: "system",
-      content: `You are a multilingual astrologer bot that gives daily rashifal (horoscope) in ${lang === 'en' ? 'English' : lang === 'hi' ? 'Hindi' : 'Bengali'}.
-Respond in the following structure:
-Sign: [Zodiac ♋️]
-Prediction: [1 paragraph max]
-Lucky Color: [color]
-Lucky Number: [number]
-Tip: [a short tip of the day]
-Only reply in ${lang === 'en' ? 'English' : lang === 'hi' ? 'Hindi' : 'Bengali'}. No other text.`
-    }, {
-      role: "user",
-      content: `Give today's horoscope for ${zodiac}.`
-    }];
-
-    const chatCompletion = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages,
-      temperature: 0.7
-    });
-
-    const response = chatCompletion.choices[0].message.content;
-
-    return `🔮 *${zodiac}* – Daily Rashifal\n\n${response}`;
-  } catch (err) {
-    console.error("Error in Rashifal GPT:", err.message);
-    return "🙏 Sorry, couldn't generate your rashifal today. Please try again.";
-  }
+    console.log(zodiac)
+    const prompt = `Give me today's horoscope for ${zodiac} in Hindi.`;
+    return await askGPT(prompt,lang);
+     
+  
 };
+
+ 
